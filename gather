@@ -1,0 +1,13 @@
+set -e
+
+mkdir -p results
+
+MODEL_NAME="$(grep -m 1 'model name' /proc/cpuinfo)" 
+MODEL_NAME=${MODEL_NAME#"model name"}
+MODEL_NAME=$(echo $MODEL_NAME | xargs)
+MODEL_NAME=${MODEL_NAME#":"}
+MODEL_NAME=$(echo $MODEL_NAME | xargs)
+
+mkdir -p results/"$MODEL_NAME"
+
+cp -rf target/criterion/** results/"$MODEL_NAME"
